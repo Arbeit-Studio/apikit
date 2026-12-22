@@ -15,13 +15,15 @@ class HTTPMethod(Enum):
     OPTIONS = "OPTIONS"
 
 
-class HTTPRequestParams(TypedDict):
+class HTTPRequestParams(TypedDict, total=False):
     url: str
     method: HTTPMethod
     headers: dict
     timeout: int
     json: dict
     params: dict
+    data: dict
+    files: dict
 
 
 class Authorizer(Protocol):
@@ -70,20 +72,20 @@ class HttpSession(Protocol):
         raise NotImplementedError  # pragma: no cover
 
     def send(self, request: HTTPRequestParams):
-        raise NotImplemented  # pragma: no cover
+        raise NotImplementedError  # pragma: no cover
 
     def prepare_request(self, request: HTTPRequestParams):
-        raise NotImplemented  # pragma: no cover
+        raise NotImplementedError  # pragma: no cover
 
     @classmethod
     def from_context(
         cls, *, context, authorizer: Optional[Authorizer] = None  # type: ignore
     ) -> Self:
-        raise NotImplemented  # pragma: no cover
+        raise NotImplementedError  # pragma: no cover
 
     @classmethod
     def from_app_context_or_new(cls, **params) -> Self:
-        raise NotImplemented  # pragma: no cover
+        raise NotImplementedError  # pragma: no cover
 
 
 Feature = Callable[..., Any]
@@ -113,7 +115,7 @@ class HTTPRequestAdapter(Protocol, Generic[T]):
         data: Optional[T],
         headers: Optional[dict],
     ) -> HTTPRequestParams:
-        raise NotImplemented  # pragma: no cover
+        raise NotImplementedError  # pragma: no cover
 
 
 class HTTPRequestGateway(Protocol, Generic[T, Q]):
